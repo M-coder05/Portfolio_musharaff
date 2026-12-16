@@ -10,10 +10,10 @@ const featuredCredentials = [
     title: "AWS Academy Graduate - Cloud Architecting",
     issuer: "AWS Academy",
     type: "Training badge",
-    image: "assets/images/badges/aws-academy-cloud-architecting.png",
+    image: "assets/images/badges/aws-academy-cloud-architecting.webp",
     alt: "AWS Academy Graduate - Cloud Architecting training badge",
-    width: 821,
-    height: 712,
+    width: 768,
+    height: 666,
     category: "cloud",
     date: "October 10, 2026",
     highlight: "60 hours"
@@ -23,7 +23,7 @@ const featuredCredentials = [
     title: "Google Cloud Data Analytics Certificate",
     issuer: "Google Cloud",
     type: "Certificate",
-    image: "assets/images/badges/google-cloud-data-analytics.png",
+    image: "assets/images/badges/google-cloud-data-analytics.webp",
     alt: "Google Cloud Data Analytics Certificate badge",
     width: 600,
     height: 600,
@@ -48,7 +48,7 @@ const PORTFOLIO_DATA = {
     linkedin: "https://www.linkedin.com/in/mohammedmusharaff-m",
     linkedinDisplay: "linkedin.com/in/mohammedmusharaff-m",
     portfolio: "https://mohammedmusharaffm.in/",
-    resumePath: "/assets/resume/Mohammed_Musharaff_Resume.pdf?v=2026-11",
+    resumePath: "/assets/resume/Mohammed_Musharaff_Resume.pdf?v=2026-12-05",
     resumeLabel: "Download Resume",
     sameAs: [
       "https://github.com/M-coder05",
@@ -102,7 +102,9 @@ const PORTFOLIO_DATA = {
         { name: "Node.js (Basic)", detail: "Server-side JavaScript fundamentals" },
         { name: "Express.js (Basic)", detail: "Backend routing and REST API fundamentals" },
         { name: "MongoDB (Basic)", detail: "Document database fundamentals" },
-        { name: "MongoDB Atlas", detail: "Database used in the Smart Student Service Portal" }
+        { name: "MongoDB Atlas", detail: "Database used in the Smart Student Service Portal" },
+        { name: "PostgreSQL (Basic)", detail: "Relational database fundamentals, learning through Hasi Enterprises" },
+        { name: "Neon (Serverless PostgreSQL)", detail: "PostgreSQL database platform used in Hasi Enterprises" }
       ]
     },
     {
@@ -306,6 +308,50 @@ const PORTFOLIO_DATA = {
           isHero: false
         }
       ]
+    },
+    {
+      id: "hasi-enterprises",
+      plateNumber: "PLATE 06 / PROOF C",
+      slug: "hasi-enterprises",
+      title: "Hasi Enterprises",
+      descriptor: "Full-Stack E-Commerce Website",
+      status: "IN DEVELOPMENT",
+      meta: {
+        role: "Full-stack development",
+        stack: ["Next.js", "React.js", "JavaScript", "Node.js", "Tailwind CSS", "PostgreSQL", "Neon"]
+      },
+      writeup: {
+        problem: "The store needs a responsive product catalogue and cart, plus checkout and order processing that validate prices on the server instead of trusting client-submitted prices.",
+        solution: "A full-stack e-commerce website for stationery, home decor, fashion jewellery, and personalized products, built with Next.js, React.js, JavaScript, Node.js, Tailwind CSS, and PostgreSQL on Neon.",
+        architecture: "Responsive customer shopping interface with a product catalogue and cart; checkout form with customer validation and server-side REST API order processing; PostgreSQL on Neon stores orders and order items; server-side price validation against the product catalogue; idempotency handling to reduce duplicate order submissions."
+      },
+      tags: ["Web"],
+      caseStudy: {
+        role: "Full-stack development",
+        whatBuilt: "Implemented so far: responsive customer shopping interface with a product catalogue and cart; checkout form with customer validation and server-side REST API for order processing; PostgreSQL on Neon storing orders and order items; server-side price validation against the product catalogue; idempotency handling to reduce duplicate order submissions. Planned: separate admin dashboard with a distinct design, secure authentication, and role-based authorization; product, order and inventory management, customer management, and sales analytics reports."
+      },
+      specs: [
+        { label: "Frontend", value: "Next.js, React.js, Tailwind CSS" },
+        { label: "Backend", value: "Node.js REST API" },
+        { label: "Database", value: "PostgreSQL on Neon" },
+        { label: "Scope", value: "Catalogue, cart, checkout, orders" }
+      ],
+      gallery: [
+        {
+          src: "assets/images/projects/hasi-enterprises/01-storefront-home.webp",
+          width: 1600,
+          height: 732,
+          caption: "Storefront home with category browsing (development build).",
+          isHero: true
+        },
+        {
+          src: "assets/images/projects/hasi-enterprises/02-product-catalogue.webp",
+          width: 1600,
+          height: 851,
+          caption: "Product catalogue with category filters and add-to-cart (development build).",
+          isHero: false
+        }
+      ]
     }
   ],
 
@@ -326,7 +372,7 @@ const PORTFOLIO_DATA = {
 
   seo: {
     title: "Mohammed Musharaff S | Frontend Developer",
-    description: "Portfolio of Mohammed Musharaff S, a B.E. Computer Science and Engineering student at M.A.M College of Engineering and Technology, Tiruchirappalli. Skills include Python, Java, C, JavaScript, HTML5, CSS3, responsive design, UI layout, Node.js (Basic), Express.js (Basic), MongoDB (Basic), and MongoDB Atlas.",
+    description: "Portfolio of Mohammed Musharaff S, a B.E. Computer Science and Engineering student at M.A.M College of Engineering and Technology, Tiruchirappalli. Skills include Python, Java, C, JavaScript, HTML5, CSS3, responsive design, UI layout, Node.js (Basic), Express.js (Basic), MongoDB (Basic), MongoDB Atlas, PostgreSQL (Basic), and Neon.",
     image: "og-image.png"
   },
   contactCopy: {

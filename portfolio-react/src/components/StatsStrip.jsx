@@ -1,7 +1,18 @@
 import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import portfolioData from '../data/portfolioData'
-import { gsap, ScrollTrigger } from '../utils/gsap'
+import { gsap, scheduleScrollRefresh } from '../utils/gsap'
+
+const internshipCount = String(portfolioData.experience.length).padStart(2, '0')
+const honourCount = String(portfolioData.achievements.length)
+const cgpaValue = portfolioData.personal.education.cgpa.split(' ')[0]
+
+const metrics = [
+  { value: internshipCount, label: 'Internship Records Listed', star: true },
+  { value: '01', label: 'Live Commercial Site in Production', star: true },
+  { value: honourCount, label: 'Verified Honours & Credentials', star: true },
+  { value: cgpaValue, label: 'Anna University Engineering CGPA', star: false },
+]
 
 export default function StatsStrip() {
   const scopeRef = useRef(null)
@@ -13,8 +24,8 @@ export default function StatsStrip() {
       gsap.fromTo(items, { autoAlpha: 0, y: 16 }, {
         autoAlpha: 1,
         y: 0,
-        duration: 0.7,
-        stagger: 0.09,
+        duration: 0.72,
+        stagger: 0.08,
         ease: 'power3.out',
         scrollTrigger: {
           trigger: scopeRef.current,
@@ -47,8 +58,9 @@ export default function StatsStrip() {
           },
         })
       })
-      ScrollTrigger.refresh()
+      const cancelRefresh = scheduleScrollRefresh()
       return () => {
+        cancelRefresh()
         counters.forEach((element) => {
           element.textContent = element.dataset.countTarget
         })
@@ -60,22 +72,16 @@ export default function StatsStrip() {
   return (
     <section className="stats-strip" ref={scopeRef} aria-label="Career Ledger Metrics">
       <div className="stats-grid">
-        <div className="stat-item">
-          <div className="stat-number"><span data-count-target={String(portfolioData.experience.length).padStart(2, '0')}>{String(portfolioData.experience.length).padStart(2, '0')}</span><em>*</em></div>
-          <div className="stat-label">Internship Records Listed</div>
-        </div>
-        <div className="stat-item">
-          <div className="stat-number"><span data-count-target="01">01</span><em>*</em></div>
-          <div className="stat-label">Live Commercial Site in Production</div>
-        </div>
-        <div className="stat-item">
-          <div className="stat-number"><span data-count-target={String(portfolioData.achievements.length)}>{String(portfolioData.achievements.length)}</span><em>*</em></div>
-          <div className="stat-label">Verified Honours &amp; Credentials</div>
-        </div>
-        <div className="stat-item">
-          <div className="stat-number"><span data-count-target={portfolioData.personal.education.cgpa.split(' ')[0]}>{portfolioData.personal.education.cgpa.split(' ')[0]}</span></div>
-          <div className="stat-label">Anna University Engineering CGPA</div>
-        </div>
+        {metrics.map((metric, index) => (
+          <div className="stat-item" key={metric.label}>
+            <span className="stat-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <div className="stat-number">
+              <span data-count-target={metric.value}>{metric.value}</span>
+              {metric.star ? <em aria-hidden="true">*</em> : null}
+            </div>
+            <div className="stat-label">{metric.label}</div>
+          </div>
+        ))}
       </div>
     </section>
   )

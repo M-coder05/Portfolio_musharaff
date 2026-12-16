@@ -2,10 +2,15 @@ import { Fragment, useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import portfolioData from '../data/portfolioData'
 import { buildWhatsAppLink } from '../utils/whatsapp'
-import { gsap, refreshAfterImages } from '../utils/gsap'
+import { gsap, refreshAfterImages, ScrollTrigger } from '../utils/gsap'
 
 const { personal, projects } = portfolioData
-const featuredProject = projects.find((project) => project.featured)
+const featuredProjectLinks = [
+  ...projects
+    .filter((project) => project.featured && project.liveUrl)
+    .map((project) => ({ title: project.title, url: project.liveUrl })),
+  { title: 'My Portfolio', url: personal.portfolio },
+]
 const nameWords = personal.name.split(' ')
 
 export default function Hero({ introFinished }) {
@@ -19,10 +24,13 @@ export default function Hero({ introFinished }) {
       const words = [...scopeRef.current.querySelectorAll('[data-hero-word]')]
       const items = [...scopeRef.current.querySelectorAll('[data-hero-entrance]')]
       const timeline = gsap.timeline({
-        defaults: { ease: 'power3.out' },
-        onComplete: () => gsap.set([...words, ...items], {
-          clearProps: 'opacity,visibility,transform',
-        }),
+        defaults: { ease: 'power3.out', force3D: true },
+        onComplete: () => {
+          gsap.set([...words, ...items], {
+            clearProps: 'opacity,visibility,transform,will-change',
+          })
+          ScrollTrigger.refresh()
+        },
       })
 
       timeline
@@ -34,18 +42,18 @@ export default function Hero({ introFinished }) {
           autoAlpha: 1,
           yPercent: 0,
           rotate: 0,
-          duration: 0.8,
-          stagger: 0.09,
+          duration: 0.74,
+          stagger: 0.08,
         })
         .fromTo(items, {
           autoAlpha: 0,
-          y: 24,
+          y: 22,
         }, {
           autoAlpha: 1,
           y: 0,
-          duration: 0.78,
-          stagger: 0.1,
-        }, '-=0.5')
+          duration: 0.7,
+          stagger: 0.08,
+        }, '-=0.46')
 
       return refreshAfterImages(scopeRef.current)
     })
@@ -61,68 +69,81 @@ export default function Hero({ introFinished }) {
   ]
 
   return (
-    <section className="plate-section" id="hero" aria-labelledby="heroName" ref={scopeRef}>
-      <div className="plate-header">
-        <div className="plate-marker">
-          <span className="plate-marker-num">PLATE NO. 01</span>
-          <span className="plate-marker-class">DOC ID: MMS-BE-2027-PROOF</span>
-        </div>
-        <div className="plate-title-row">
-          <p className="plate-title" id="heroTitle" data-hero-entrance>Front Matter</p>
-          <span className="plate-caption">EDITION 2026 • REVISED OCTOBER</span>
-        </div>
+    <section className="plate-section hero-section" id="hero" aria-labelledby="heroName" ref={scopeRef}>
+      <div className="hero-topline" data-hero-entrance>
+        <span className="hero-plate">PLATE NO. 01 / FRONT MATTER</span>
+        <span className="hero-doc">DOC ID: MMS-BE-2027-PROOF</span>
+        <span className="hero-edition">EDITION 2026 • REVISED OCTOBER</span>
       </div>
 
       <div className="hero-grid">
         <div className="hero-editorial">
-          <div className="hero-folio-tag">
-            <span>● TECHNICAL PRESS PROOF</span>
-            <span>/</span>
+          <p className="hero-kicker" data-hero-entrance>
+            <span className="hero-kicker-dot" aria-hidden="true" />
+            <span>TECHNICAL PRESS PROOF</span>
+            <span aria-hidden="true">/</span>
             <span>UNDERGRADUATE FOLIO</span>
-          </div>
+          </p>
+
           <h1 className="hero-headline" id="heroName" aria-label={personal.name}>
             {nameWords.map((word, index) => (
               <Fragment key={`${word}-${index}`}>
-                <span className="hero-word" data-hero-word aria-hidden="true">{word}</span>
+                <span
+                  className={`hero-word ${index === nameWords.length - 1 ? 'hero-word-accent' : ''}`}
+                  data-hero-word
+                  aria-hidden="true"
+                >
+                  {word}
+                </span>
                 {index < nameWords.length - 1 ? ' ' : null}
               </Fragment>
             ))}
           </h1>
-          <p className="hero-statement" id="heroFocus" data-hero-entrance>{personal.title}</p>
+
+          <div className="hero-role-row" data-hero-entrance>
+            <p className="hero-role">{personal.title}</p>
+            <p className="hero-location">{personal.location}</p>
+          </div>
+
           <p className="hero-statement" data-hero-entrance>{personal.focus}</p>
+
           <div className="hero-availability-bar" id="heroAvailability" data-hero-entrance>
             <span className="pulse-led" aria-hidden="true" />
-            {personal.availability}
+            <span>{personal.availability}</span>
           </div>
+
           <div className="hero-actions">
-            <a href="#proofs" className="press-btn press-btn-solid" data-hero-entrance>
-              View Projects ↓
+            <a href="#proofs" className="hero-btn hero-btn-lime" data-hero-entrance>
+              View Projects <span aria-hidden="true">↓</span>
+            </a>
+            <a href="#contact" className="hero-btn hero-btn-paper" data-hero-entrance>
+              Contact Me <span aria-hidden="true">↓</span>
+            </a>
+            <a
+              href={personal.resumePath}
+              className="hero-btn hero-btn-ghost"
+              data-hero-entrance
+              download
+            >
+              {personal.resumeLabel} <span aria-hidden="true">↓</span>
             </a>
             <a
               href={buildWhatsAppLink(personal.whatsapp)}
-              className="press-btn press-btn-outline"
+              className="hero-whatsapp-link"
               data-hero-entrance
               target="_blank"
               rel="noopener noreferrer"
             >
-              WHATSAPP CHAT ↗
-            </a>
-            <a href={personal.resumePath} className="press-btn press-btn-outline" data-hero-entrance download>
-              {personal.resumeLabel} ↓
-            </a>
-            <a href="#contact" className="press-btn press-btn-outline" data-hero-entrance>
-              Contact Me ↓
+              WhatsApp Chat <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
 
-        <aside className="hero-stamp-col" aria-label="Candidate Specifications">
-          <svg className="press-target-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <circle cx="16" cy="16" r="14" stroke="currentColor" strokeWidth="1" />
-            <circle cx="16" cy="16" r="6" stroke="currentColor" strokeWidth="1" />
-            <line x1="16" y1="0" x2="16" y2="32" stroke="currentColor" strokeWidth="1" />
-            <line x1="0" y1="16" x2="32" y2="16" stroke="currentColor" strokeWidth="1" />
-          </svg>
+        <aside className="hero-stamp-col" aria-label="Candidate specifications">
+          <div className="hero-file-head" data-hero-entrance>
+            <span>CANDIDATE FILE / 01</span>
+            <span aria-hidden="true">MMS • TIRUCHIRAPPALLI</span>
+          </div>
 
           <figure className="hero-portrait-frame" data-hero-entrance>
             <img
@@ -140,7 +161,7 @@ export default function Hero({ introFinished }) {
             </figcaption>
           </figure>
 
-          <table className="stamp-spec-table" id="heroSpecTable" data-hero-entrance role="table">
+          <table className="stamp-spec-table" id="heroSpecTable" data-hero-entrance aria-label="Candidate specifications">
             <tbody>
               {specRows.map(([label, value]) => (
                 <tr key={label}>
@@ -151,9 +172,19 @@ export default function Hero({ introFinished }) {
               <tr>
                 <td className="spec-key">Featured Project</td>
                 <td className="spec-val">
-                  <a href={featuredProject.liveUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--vermilion)', textDecoration: 'underline' }}>
-                    {featuredProject.title} ↗
-                  </a>
+                  <span className="spec-link-list">
+                    {featuredProjectLinks.map((link) => (
+                      <a
+                        key={link.url}
+                        className="spec-project-link"
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {link.title} <span aria-hidden="true">↗</span>
+                      </a>
+                    ))}
+                  </span>
                 </td>
               </tr>
             </tbody>

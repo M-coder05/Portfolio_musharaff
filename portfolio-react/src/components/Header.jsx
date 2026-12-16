@@ -3,21 +3,24 @@ import useClock from '../hooks/useClock'
 import portfolioData from '../data/portfolioData'
 
 const navigation = [
-  ['about', '02 / Imprint'],
-  ['toolkit', '03 / Toolkit'],
-  ['proofs', '04 / Proofs'],
-  ['experience', '05 / Trade Record'],
-  ['achievements', '06 / Honours'],
-  ['contact', '07 / Dispatch'],
+  ['about', '02', 'Imprint'],
+  ['toolkit', '03', 'Toolkit'],
+  ['proofs', '04', 'Proofs'],
+  ['experience', '05', 'Trade Record'],
+  ['achievements', '06', 'Honours'],
+  ['contact', '07', 'Dispatch'],
 ]
 
 export default function Header() {
   const time = useClock()
+  const [clockCity, clockTime = ''] = time.split('•').map((part) => part.trim())
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const isMenuOpenRef = useRef(false)
   const [isCompact, setIsCompact] = useState(false)
   const [activeSection, setActiveSection] = useState('')
   const progressRef = useRef(null)
+  const menuToggleRef = useRef(null)
+  const navRef = useRef(null)
 
   function updateMenuOpen(nextOpen) {
     isMenuOpenRef.current = nextOpen
@@ -70,8 +73,18 @@ export default function Header() {
   }, [])
 
   useEffect(() => {
+    if (!isMenuOpen) return undefined
+    const focusTimer = window.setTimeout(() => {
+      navRef.current?.querySelector('.site-nav-link')?.focus()
+    }, 50)
+    return () => window.clearTimeout(focusTimer)
+  }, [isMenuOpen])
+
+  useEffect(() => {
     function closeOnEscape(event) {
-      if (event.key === 'Escape' && isMenuOpenRef.current) updateMenuOpen(false)
+      if (event.key !== 'Escape' || !isMenuOpenRef.current) return
+      updateMenuOpen(false)
+      menuToggleRef.current?.focus()
     }
 
     window.addEventListener('keydown', closeOnEscape)
@@ -80,69 +93,74 @@ export default function Header() {
 
   return (
     <header
-      className={`folio-header ${isCompact ? 'is-compact' : ''} ${isMenuOpen ? 'menu-open' : ''}`}
+      className={`site-header ${isCompact ? 'is-compact' : ''} ${isMenuOpen ? 'menu-open' : ''}`}
       role="banner"
-      onKeyDown={(event) => {
-        if (event.key === 'Escape' && isMenuOpenRef.current) updateMenuOpen(false)
-      }}
     >
-      <div className="folio-inner">
-        <div className="folio-meta-left">
-          <span className="folio-brand">
-            <span className="cmyk-strip" aria-hidden="true">
-              <span className="cmyk-dot c" />
-              <span className="cmyk-dot m" />
-              <span className="cmyk-dot y" />
-              <span className="cmyk-dot k" />
-            </span>
-            MOHAMMED MUSHARAFF S
+      <div className="site-header-bar">
+        <a
+          className="site-brand"
+          href="#hero"
+          aria-label={`${portfolioData.personal.name} — back to top`}
+        >
+          <span className="site-brand-mark" aria-hidden="true">MM</span>
+          <span className="site-brand-text">
+            <span className="site-brand-name">{portfolioData.personal.name}</span>
+            <span className="site-brand-short" aria-hidden="true">MMS</span>
+            <span className="site-brand-role">{portfolioData.personal.title}</span>
           </span>
-          <span id="liveStationTime" aria-live="polite">{time}</span>
-        </div>
+        </a>
 
-        <nav className="folio-nav" id="folioNavigation" aria-label="Folio Sections">
-          {navigation.map(([id, label]) => (
+        <nav className="site-nav" id="folioNavigation" aria-label="Folio sections" ref={navRef}>
+          {navigation.map(([id, index, label]) => (
             <a
               href={`#${id}`}
-              className={activeSection === id ? 'active' : ''}
+              className={`site-nav-link ${activeSection === id ? 'is-active' : ''}`}
               aria-current={activeSection === id ? 'location' : undefined}
               key={id}
               onClick={() => updateMenuOpen(false)}
             >
-              {label}
+              <span className="site-nav-index" aria-hidden="true">{index}</span>
+              <span>{label}</span>
             </a>
           ))}
           <a
             href={portfolioData.personal.resumePath}
-            className="header-resume-mobile press-btn press-btn-solid"
+            className="site-nav-resume"
             download
             onClick={() => updateMenuOpen(false)}
           >
-            {portfolioData.personal.resumeLabel}
+            {portfolioData.personal.resumeLabel} ↓
           </a>
         </nav>
 
-        <div className="folio-actions">
+        <p className="site-status">
+          <span className="site-status-dot" aria-hidden="true" />
+          <span className="site-status-city">{clockCity} •</span>
+          <span id="liveStationTime" aria-live="polite">{clockTime}</span>
+        </p>
+
+        <div className="site-header-actions">
           <a
             href={portfolioData.personal.resumePath}
-            className="header-resume-desktop press-btn press-btn-outline"
+            className="site-resume"
             download
           >
-            {portfolioData.personal.resumeLabel}
+            {portfolioData.personal.resumeLabel} ↓
           </a>
           <button
             type="button"
-            className="menu-toggle-btn"
+            className="site-menu-toggle"
+            ref={menuToggleRef}
             aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-controls="folioNavigation"
             aria-expanded={isMenuOpen}
             onClick={() => updateMenuOpen(!isMenuOpenRef.current)}
           >
-            <span className="menu-toggle-lines" aria-hidden="true" />
+            <span className="site-menu-lines" aria-hidden="true" />
           </button>
         </div>
       </div>
-      <span className="folio-progress" ref={progressRef} aria-hidden="true" />
+      <span className="site-progress" ref={progressRef} aria-hidden="true" />
     </header>
   )
 }

@@ -3,13 +3,16 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 export default function Lightbox({ records, index, isOpen, onClose, onChange, returnFocus }) {
   const overlayRef = useRef(null)
   const closeButtonRef = useRef(null)
+  const stageRef = useRef(null)
   const currentIndexRef = useRef(index)
+  const pendingStageFocusRef = useRef(false)
   const touchStartRef = useRef(null)
   const [slideDirection, setSlideDirection] = useState('next')
   const item = index === null ? null : records[index]
 
   const navigateTo = useCallback((nextIndex) => {
     if (nextIndex < 0 || nextIndex >= records.length) return
+    pendingStageFocusRef.current = stageRef.current?.contains(document.activeElement) ?? false
     setSlideDirection(nextIndex > currentIndexRef.current ? 'next' : 'previous')
     currentIndexRef.current = nextIndex
     onChange(nextIndex)
@@ -17,16 +20,23 @@ export default function Lightbox({ records, index, isOpen, onClose, onChange, re
 
   useEffect(() => {
     currentIndexRef.current = index
+    if (pendingStageFocusRef.current) {
+      pendingStageFocusRef.current = false
+      stageRef.current?.focus()
+    }
   }, [index])
 
   useEffect(() => {
     if (!isOpen) return undefined
 
+    const pageShell = document.querySelector('.sheet-wrapper')
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    pageShell?.setAttribute('inert', '')
     closeButtonRef.current?.focus()
 
     return () => {
+      pageShell?.removeAttribute('inert')
       document.body.style.overflow = previousOverflow
       returnFocus?.focus()
     }
@@ -49,7 +59,9 @@ export default function Lightbox({ records, index, isOpen, onClose, onChange, re
         if (currentIndexRef.current > 0) navigateTo(currentIndexRef.current - 1)
       } else if (event.key === 'Tab') {
         const focusable = Array.from(
-          overlayRef.current.querySelectorAll('button:not([disabled]), [tabindex="0"]'),
+          overlayRef.current.querySelectorAll(
+            'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          ),
         )
         if (focusable.length === 0) return
 
@@ -83,7 +95,8 @@ export default function Lightbox({ records, index, isOpen, onClose, onChange, re
       ref={overlayRef}
       role="dialog"
       aria-modal="true"
-      aria-label={`Certificate Inspector: ${item.title}`}
+      aria-labelledby="lightboxTitle"
+      aria-describedby="lightboxCounter"
       aria-hidden={!isOpen}
       inert={!isOpen}
       onClick={(event) => {
@@ -107,9 +120,16 @@ export default function Lightbox({ records, index, isOpen, onClose, onChange, re
               [ CLOSE ESC ]
             </button>
           </div>
+          <p className="lightbox-sr-only" role="status" aria-live="polite" aria-atomic="true">
+            Proof {index + 1} of {records.length}: {item.title}
+          </p>
           <div
             className={`lightbox-stage lightbox-stage-${slideDirection}`}
             key={item.id}
+            ref={stageRef}
+            role="region"
+            aria-label="Proof details"
+            tabIndex={0}
             onTouchStart={(event) => {
               touchStartRef.current = event.changedTouches[0].clientX
             }}
@@ -130,11 +150,12 @@ export default function Lightbox({ records, index, isOpen, onClose, onChange, re
               <div className="lightbox-plate-stamp" id="lightboxPlate">{item.plateNumber} / {item.categoryLabel}</div>
               <h3 className="lightbox-title" id="lightboxTitle">{item.title}</h3>
               <table className="lightbox-detail-table">
+                <caption className="lightbox-sr-only">Certificate details</caption>
                 <tbody>
-                  {item.issuer && <tr><td className="lbl">ISSUER</td><td className="val" id="lightboxIssuer">{item.issuer}</td></tr>}
-                  {item.date && <tr><td className="lbl">DATE</td><td className="val" id="lightboxDate">{item.date}</td></tr>}
-                  {item.event && <tr><td className="lbl">EVENT</td><td className="val" id="lightboxEvent">{item.event}</td></tr>}
-                  {item.link && <tr><td className="lbl">VERIFY</td><td className="val"><a href={item.link} target="_blank" rel="noreferrer">View credential</a></td></tr>}
+                  {item.issuer && <tr><th scope="row" className="lbl">ISSUER</th><td className="val" id="lightboxIssuer">{item.issuer}</td></tr>}
+                  {item.date && <tr><th scope="row" className="lbl">DATE</th><td className="val" id="lightboxDate">{item.date}</td></tr>}
+                  {item.event && <tr><th scope="row" className="lbl">EVENT</th><td className="val" id="lightboxEvent">{item.event}</td></tr>}
+                  {item.link && <tr><th scope="row" className="lbl">VERIFY</th><td className="val"><a href={item.link} target="_blank" rel="noopener noreferrer">View credential</a></td></tr>}
                 </tbody>
               </table>
               {item.highlight && <div className="lightbox-highlight" id="lightboxHighlight">{item.highlight}</div>}

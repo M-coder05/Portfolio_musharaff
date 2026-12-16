@@ -20,6 +20,7 @@ export default defineConfig(({ mode }) => {
       portfolioData.seo.image.replace(/^\//, ''),
       `${siteOrigin}${base}`
     ).toString(),
+    imageAlt: `Portfolio preview for ${portfolioData.personal.name}, ${portfolioData.personal.title}`,
     jobTitle: portfolioData.personal.title,
     email: `mailto:${portfolioData.personal.email}`,
     sameAs: portfolioData.personal.sameAs
@@ -32,14 +33,21 @@ export default defineConfig(({ mode }) => {
       const tags = [
         canonical,
         '<meta property="og:type" content="website">',
+        `<meta property="og:site_name" content="${metadata.name}">`,
+        '<meta property="og:locale" content="en_IN">',
         `<meta property="og:url" content="${metadata.url}">`,
         `<meta property="og:title" content="${portfolioData.seo.title}">`,
         `<meta property="og:description" content="${portfolioData.seo.description}">`,
         `<meta property="og:image" content="${metadata.image}">`,
+        `<meta property="og:image:alt" content="${metadata.imageAlt}">`,
+        '<meta property="og:image:type" content="image/png">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
         '<meta name="twitter:card" content="summary_large_image">',
         `<meta name="twitter:title" content="${portfolioData.seo.title}">`,
         `<meta name="twitter:description" content="${portfolioData.seo.description}">`,
         `<meta name="twitter:image" content="${metadata.image}">`,
+        `<meta name="twitter:image:alt" content="${metadata.imageAlt}">`,
         `<script type="application/ld+json">${JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'Person',
@@ -55,12 +63,17 @@ export default defineConfig(({ mode }) => {
       return html.replace('<!-- PORTFOLIO_DYNAMIC_METADATA -->', tags)
     },
     async closeBundle() {
+      const buildDate = new Date().toISOString().slice(0, 10)
+
       for (const fileName of ['robots.txt', 'sitemap.xml', '404.html']) {
         const path = resolve(process.cwd(), 'dist', fileName)
         const contents = await readFile(path, 'utf8')
         await writeFile(
           path,
-          contents.replaceAll('__SITE_URL__', siteUrl).replaceAll('__BASE_URL__', base)
+          contents
+            .replaceAll('__SITE_URL__', siteUrl)
+            .replaceAll('__BASE_URL__', base)
+            .replaceAll('__BUILD_DATE__', buildDate)
         )
       }
     }

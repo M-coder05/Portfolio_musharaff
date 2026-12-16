@@ -11,7 +11,9 @@ export function animateCardBatch(container, animatedIds) {
   const newCards = cards.filter((card) => !animatedIds.has(card.dataset.cardId))
   const animatedCards = cards.filter((card) => animatedIds.has(card.dataset.cardId))
 
-  gsap.set(newCards, { autoAlpha: 0, y: 18 })
+  if (newCards.length) {
+    gsap.set(newCards, { autoAlpha: 0, y: 18 })
+  }
   if (animatedCards.length) {
     gsap.set(animatedCards, { clearProps: 'opacity,visibility,transform' })
   }
@@ -36,14 +38,61 @@ export function animateCardBatch(container, animatedIds) {
   }
 }
 
-export function refreshAfterImages(container) {
-  const refresh = () => ScrollTrigger.refresh()
-  const pendingImages = [...container.querySelectorAll('img')].filter((image) => !image.complete)
+let refreshOuterFrame = 0
+let refreshInnerFrame = 0
+const refreshTokens = new Set()
 
-  pendingImages.forEach((image) => image.addEventListener('load', refresh, { once: true }))
-  refresh()
+function clearScheduledRefreshFrames() {
+  window.cancelAnimationFrame(refreshOuterFrame)
+  window.cancelAnimationFrame(refreshInnerFrame)
+  refreshOuterFrame = 0
+  refreshInnerFrame = 0
+}
+
+export function scheduleScrollRefresh() {
+  const token = {}
+  refreshTokens.add(token)
+
+  if (!refreshOuterFrame) {
+    refreshOuterFrame = window.requestAnimationFrame(() => {
+      refreshOuterFrame = 0
+      refreshInnerFrame = window.requestAnimationFrame(() => {
+        refreshInnerFrame = 0
+        if (!refreshTokens.size) return
+        refreshTokens.clear()
+        ScrollTrigger.refresh()
+      })
+    })
+  }
 
   return () => {
-    pendingImages.forEach((image) => image.removeEventListener('load', refresh))
+    refreshTokens.delete(token)
+    if (!refreshTokens.size) {
+      clearScheduledRefreshFrames()
+    }
+  }
+}
+
+export function refreshAfterImages(container) {
+  const pendingImages = [...container.querySelectorAll('img')].filter((image) => !image.complete)
+  let cancelScheduledRefresh = scheduleScrollRefresh()
+
+  // Coalesce every late image into a single scheduled refresh.
+  const onImageDone = () => {
+    cancelScheduledRefresh()
+    cancelScheduledRefresh = scheduleScrollRefresh()
+  }
+
+  pendingImages.forEach((image) => {
+    image.addEventListener('load', onImageDone, { once: true })
+    image.addEventListener('error', onImageDone, { once: true })
+  })
+
+  return () => {
+    cancelScheduledRefresh()
+    pendingImages.forEach((image) => {
+      image.removeEventListener('load', onImageDone)
+      image.removeEventListener('error', onImageDone)
+    })
   }
 }

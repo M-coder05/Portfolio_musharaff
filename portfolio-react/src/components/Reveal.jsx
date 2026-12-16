@@ -24,9 +24,53 @@ export default function Reveal({
     const media = gsap.matchMedia()
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const scope = scopeRef.current
+      const firstChild = scope.firstElementChild
+
+      if (!selector && firstChild?.classList.contains('chapter-head')) {
+        const meta = firstChild.querySelector('.chapter-meta')
+        const titleGroup = firstChild.querySelectorAll('.chapter-title, .chapter-index')
+        const caption = firstChild.querySelector('.chapter-caption')
+        const allParts = [meta, ...titleGroup, caption].filter(Boolean)
+
+        if (allParts.length) {
+          const timeline = gsap.timeline({
+            defaults: { ease: 'power3.out' },
+            delay: delay / 1000,
+            scrollTrigger: {
+              trigger: firstChild,
+              start,
+              once: true,
+            },
+            onComplete: () => gsap.set(allParts, { clearProps: 'opacity,visibility,transform' }),
+          })
+
+          if (meta) {
+            timeline.fromTo(meta, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.5 })
+          }
+          if (titleGroup.length) {
+            timeline.fromTo(
+              titleGroup,
+              { autoAlpha: 0, y: 18 },
+              { autoAlpha: 1, y: 0, duration: 0.68, stagger: 0.06 },
+              meta ? '-=0.34' : 0,
+            )
+          }
+          if (caption) {
+            timeline.fromTo(
+              caption,
+              { autoAlpha: 0, y: 10 },
+              { autoAlpha: 1, y: 0, duration: 0.55 },
+              '-=0.45',
+            )
+          }
+
+          return refreshAfterImages(scope)
+        }
+      }
+
       const targets = selector
         ? [...scope.querySelectorAll(selector)]
-        : [scope.firstElementChild].filter(Boolean)
+        : [firstChild].filter(Boolean)
 
       if (!targets.length) return undefined
 

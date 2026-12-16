@@ -45,8 +45,11 @@ export default function LoadingIntro({ onFinished }) {
         console.warn('Unable to remember the press intro for this session.', error)
       }
       setVisible(true)
-      exitTimer = window.setTimeout(() => setExiting(true), 700)
-      hideTimer = window.setTimeout(finish, 950)
+      exitTimer = window.setTimeout(() => {
+        setExiting(true)
+        notifyFinished()
+      }, 640)
+      hideTimer = window.setTimeout(() => setVisible(false), 890)
     }
 
     if (document.readyState === 'complete') {

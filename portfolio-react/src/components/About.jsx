@@ -1,59 +1,86 @@
 import portfolioData from '../data/portfolioData'
-import PlateHeader from './PlateHeader'
 import Reveal from './Reveal'
 
 const { personal, achievements } = portfolioData
 
 export default function About() {
   return (
-    <section className="plate-section" id="about" aria-labelledby="aboutTitle">
-      <PlateHeader
-        number="PLATE NO. 02"
-        classification="COLOPHON & BIOGRAPHY"
-        title="Imprint"
-        titleId="aboutTitle"
-        caption="BACKGROUND, EDUCATION & STANDING"
-      />
-
-      <div className="imprint-grid">
-        <Reveal selector="p" stagger={0.08} y={16}>
-          <div className="imprint-prose" id="imprintProse">
-            <p className="imprint-lead">{personal.summaryParagraphs[0]}</p>
-            <p>{personal.summaryParagraphs[1]}</p>
-            <p>
-              I am interested in building practical software solutions and continue to develop my frontend skills alongside my studies in AI/ML and Computer Vision.
-            </p>
+    <section className="plate-section about-chapter" id="about" aria-labelledby="aboutTitle">
+      <Reveal y={16}>
+        <header className="chapter-head">
+          <div className="chapter-meta">
+            <span className="chapter-plate">Plate No. 02</span>
+            <span className="chapter-class">Colophon &amp; Biography</span>
+            <span className="chapter-edition">MMS / Portfolio 2026</span>
           </div>
-        </Reveal>
+          <div className="chapter-title-row">
+            <div className="chapter-title-group">
+              <h2 className="chapter-title" id="aboutTitle">Imprint</h2>
+              <p className="chapter-caption">Background, education &amp; standing</p>
+            </div>
+            <span className="chapter-index" aria-hidden="true">02</span>
+          </div>
+        </header>
+      </Reveal>
 
-        <Reveal selector=".facts-panel-head, .fact-entry" stagger={0.05} y={12}>
-          <aside className="imprint-facts-panel" aria-label="Official Facts Column">
-            <div className="facts-panel-head">REGISTER RECORD</div>
-            <div className="facts-ledger" id="imprintFacts">
-              <div className="fact-entry">
-                <span className="fact-key">Current Academic Program</span>
-                <span className="fact-value">{personal.education.degree}</span>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--ink-secondary)' }}>
-                  {personal.education.period} • CGPA {personal.education.cgpa}
+      <div className="about-grid">
+        <div className="about-editorial">
+          <Reveal selector=".about-prose p" stagger={0.08} y={16}>
+            <div className="about-prose" id="imprintProse">
+              <p className="about-lead">{personal.summaryParagraphs[0]}</p>
+              <p>{personal.summaryParagraphs[1]}</p>
+              <p className="about-note">
+                I am interested in building practical software solutions and continue to develop my frontend skills alongside my studies in AI/ML and Computer Vision.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+
+        <Reveal selector=".about-facts-head, .about-fact" stagger={0.05} y={12}>
+          <aside className="about-facts" aria-label="Official Facts Column">
+            <div className="about-facts-head">
+              <span>Register Record</span>
+              <span aria-hidden="true">No. 02</span>
+            </div>
+            <div className="about-facts-ledger" id="imprintFacts">
+              <div className="about-fact about-fact-program">
+                <span className="about-fact-index" aria-hidden="true">01</span>
+                <span className="about-fact-key">Current Academic Program</span>
+                <span className="about-fact-value">{personal.education.degree}</span>
+                <span className="about-fact-meta">
+                  {personal.education.period} <span aria-hidden="true">•</span> CGPA {personal.education.cgpa}
                 </span>
               </div>
-              <div className="fact-entry">
-                <span className="fact-key">Institution</span>
-                <span className="fact-value">{personal.education.institution}</span>
+
+              <div className="about-fact">
+                <span className="about-fact-index" aria-hidden="true">02</span>
+                <span className="about-fact-key">Institution</span>
+                <span className="about-fact-value">{personal.education.institution}</span>
               </div>
-              <div className="fact-entry">
-                <span className="fact-key">Location Base</span>
-                <span className="fact-value">{personal.location}</span>
+
+              <div className="about-fact">
+                <span className="about-fact-index" aria-hidden="true">03</span>
+                <span className="about-fact-key">Location Base</span>
+                <span className="about-fact-value">{personal.location}</span>
               </div>
-              <div className="fact-entry">
-                <span className="fact-key">Spoken &amp; Written Languages</span>
-                <div className="lang-tags">
-                  {personal.languages.map((language) => <span className="lang-tag" key={language}>{language}</span>)}
+
+              <div className="about-fact">
+                <span className="about-fact-index" aria-hidden="true">04</span>
+                <span className="about-fact-key">Spoken &amp; Written Languages</span>
+                <div className="about-lang-tags">
+                  {personal.languages.map((language) => (
+                    <span className="about-lang-tag" key={language}>{language}</span>
+                  ))}
                 </div>
               </div>
-              <div className="fact-entry">
-                <span className="fact-key">Verified Honours &amp; Credentials</span>
-                <span className="fact-value">{achievements.length} Verified Records on File</span>
+
+              <div className="about-fact about-fact-record">
+                <span className="about-fact-index" aria-hidden="true">05</span>
+                <span className="about-fact-key">Verified Honours &amp; Credentials</span>
+                <span className="about-fact-value about-fact-record-value">
+                  <strong>{achievements.length}</strong>
+                  <span>Verified Records on File</span>
+                </span>
               </div>
             </div>
           </aside>
