@@ -4,6 +4,8 @@ import portfolioData from '../data/portfolioData'
 import Reveal from './Reveal'
 import { animateCardBatch, gsap, refreshAfterImages } from '../utils/gsap'
 
+const recordCount = String(portfolioData.experience.length).padStart(2, '0')
+
 export default function Experience() {
   const scopeRef = useRef(null)
   const animatedCardsRef = useRef(new Set())
@@ -40,7 +42,7 @@ export default function Experience() {
       <Reveal y={16}>
         <header className="chapter-head">
           <div className="chapter-meta">
-            <span className="chapter-plate">Ledger No. 01 – 03</span>
+            <span className="chapter-plate">Ledger No. 01 – {recordCount}</span>
             <span className="chapter-class">Chronological Ledger</span>
             <span className="chapter-edition">MMS / Portfolio 2026</span>
           </div>
@@ -49,7 +51,7 @@ export default function Experience() {
               <h2 className="chapter-title" id="experienceTitle">Trade Record</h2>
               <p className="chapter-caption">Internships &amp; industry appointments</p>
             </div>
-            <span className="chapter-index" aria-hidden="true">TR–03</span>
+            <span className="chapter-index" aria-hidden="true">TR–{recordCount}</span>
           </div>
         </header>
       </Reveal>

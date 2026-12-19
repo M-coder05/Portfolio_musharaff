@@ -140,6 +140,23 @@ const PORTFOLIO_DATA = {
 
   experience: [
     {
+      id: "f5coders-ai-automation-2026",
+      plateNumber: "TR-04",
+      role: "AI & Automation Workflow Intern",
+      organization: "F5Coders Technologies Pvt. Ltd.",
+      period: "December 8, 2026 – January 8, 2027",
+      duration: "Ongoing until January 8, 2027",
+      location: "Offline",
+      type: "Internship",
+      highlights: [
+        "Learning workflow automation using n8n and Make.com.",
+        "Building automated workflows and connecting applications using webhooks.",
+        "Exploring workflow integration, data handling and automation processes.",
+        "Participating in a one-month offline AI & Automation Workflow internship programme."
+      ],
+      technologies: ["n8n", "Make.com", "Webhooks", "Workflow Automation"]
+    },
+    {
       id: "f5coder-2025",
       plateNumber: "TR-01",
       role: "Web Development Intern",
