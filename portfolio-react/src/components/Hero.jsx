@@ -148,12 +148,13 @@ export default function Hero({ introFinished }) {
           <figure className="hero-portrait-frame" data-hero-entrance>
             <img
               src={personal.avatar}
-              alt={`Portrait of ${personal.name}`}
-              width="807"
-              height="1024"
+              alt="Mohammed Musharaff S — professional portrait"
+              width="1114"
+              height="1412"
               className="hero-portrait-img"
               loading="eager"
               decoding="async"
+              fetchPriority="high"
             />
             <figcaption className="portrait-caption-bar">
               <span>FIG. 00 / SUBJECT PORTRAIT</span>

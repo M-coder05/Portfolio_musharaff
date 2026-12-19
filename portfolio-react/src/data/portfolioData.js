@@ -36,7 +36,7 @@ const featuredCredentials = [
 const PORTFOLIO_DATA = {
   personal: {
     name: "Mohammed Musharaff S",
-    avatar: "assets/images/profile/mohammed-musharaff.webp",
+    avatar: "assets/images/mohammed-musharaff-professional.webp",
     pronouns: "",
     title: "Frontend Developer",
     focus: "I build responsive websites with HTML, CSS, and JavaScript, and I am currently learning AI/ML and Computer Vision.",
@@ -48,7 +48,7 @@ const PORTFOLIO_DATA = {
     linkedin: "https://www.linkedin.com/in/mohammedmusharaff-m",
     linkedinDisplay: "linkedin.com/in/mohammedmusharaff-m",
     portfolio: "https://mohammedmusharaffm.in/",
-    resumePath: "/assets/resume/Mohammed_Musharaff_Resume.pdf?v=2026-12-05",
+    resumePath: "/assets/resume/Mohammed_Musharaff_Resume.pdf?v=2026-12-19",
     resumeLabel: "Download Resume",
     sameAs: [
       "https://github.com/M-coder05",
@@ -116,6 +116,18 @@ const PORTFOLIO_DATA = {
         { name: "Machine Learning", detail: "Currently learning" },
         { name: "Deep Learning", detail: "Introductory hands-on workshop experience" },
         { name: "Computer Vision", detail: "Currently learning" }
+      ]
+    },
+    {
+      category: "Tools & Automation",
+      lead: "Developer tools and workflow automation platforms",
+      items: [
+        { name: "Git & GitHub", detail: "Version control and code hosting" },
+        { name: "VS Code", detail: "Code editor" },
+        { name: "PyCharm", detail: "Python IDE" },
+        { name: "n8n", detail: "Workflow automation" },
+        { name: "Make.com", detail: "Workflow automation" },
+        { name: "Google Colab", detail: "Notebook environment for Python and data workflows" }
       ]
     }
   ],
