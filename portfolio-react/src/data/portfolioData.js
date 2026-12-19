@@ -900,7 +900,22 @@ const PORTFOLIO_DATA = {
       ...credential,
       categoryLabel: credential.type,
       plateNumber: `PL-${String(index + 32).padStart(2, "0")}`
-    }))
+    })),
+    {
+      id: "cert-f5-ai-automation",
+      category: "certificates",
+      categoryLabel: "Certificate",
+      plateNumber: "PL-34",
+      title: "AI & Automation Workflow Internship Certificate",
+      event: "AI & Automation Workflow Internship",
+      issuer: "F5Coders Technologies Pvt. Ltd.",
+      date: "January 8, 2027",
+      highlight: "One-month offline internship programme (December 8, 2026 – January 8, 2027). Status: ongoing until January 8, 2027; certificate completion date: January 8, 2027.",
+      image: "assets/images/achievements/certificates/f5coders-ai-automation-workflow-internship.jpeg",
+      width: 1600,
+      height: 1137,
+      alt: "F5Coders Technologies AI & Automation Workflow Certificate of Internship"
+    }
   ]
 };
 
