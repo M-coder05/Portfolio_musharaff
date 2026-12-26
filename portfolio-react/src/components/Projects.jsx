@@ -11,7 +11,29 @@ function ProjectGallery({ project }) {
   const gallery = project.gallery ?? []
   const activeImage = gallery[activeIndex]
 
-  if (!activeImage) return null
+  if (!activeImage) {
+    return (
+      <div className="project-gallery-box">
+        <div
+          className="gallery-main-frame"
+          role="img"
+          aria-label="Planning stage — no screenshots yet"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            aspectRatio: '16 / 10',
+            padding: '1.5rem',
+            cursor: 'default',
+          }}
+        >
+          <span className="gallery-caption-bar" style={{ border: '1px solid var(--rule)' }}>
+            Planning stage — no screenshots yet
+          </span>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="project-gallery-box">
@@ -108,7 +130,7 @@ function ProjectGallery({ project }) {
 }
 
 function ProjectPlate({ project, index }) {
-  const isPending = project.status === 'IN DEVELOPMENT'
+  const isPending = project.status === 'IN DEVELOPMENT' || project.status === 'PLANNED'
   const gallery = <ProjectGallery project={project} />
   const ledger = (
     <div className="project-ledger-box">
@@ -261,7 +283,7 @@ export default function Projects() {
       <Reveal y={16}>
         <header className="chapter-head">
           <div className="chapter-meta">
-            <span className="chapter-plate">Plate No. 04 – 06</span>
+            <span className="chapter-plate">Plate No. 04 – 07</span>
             <span className="chapter-class">Production Work</span>
             <span className="chapter-edition">MMS / Portfolio 2026</span>
           </div>
@@ -270,7 +292,7 @@ export default function Projects() {
               <h2 className="chapter-title" id="proofsTitle">Proofs</h2>
               <p className="chapter-caption">Commercial &amp; full-stack apps</p>
             </div>
-            <span className="chapter-index" aria-hidden="true">04–06</span>
+            <span className="chapter-index" aria-hidden="true">04–07</span>
           </div>
         </header>
       </Reveal>

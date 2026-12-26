@@ -381,6 +381,38 @@ const PORTFOLIO_DATA = {
           isHero: false
         }
       ]
+    },
+    {
+      id: "red-bear-shop",
+      plateNumber: "PLATE 07 / PROOF D",
+      slug: "red-bear-shop",
+      title: "Red Bear Shop",
+      descriptor: "Freelance E-Commerce Website — Planning Stage",
+      status: "PLANNED",
+      meta: {
+        type: "Freelance project",
+        team: "3 members",
+        role: "Developer & Tester (Playwright — planned)",
+        timeline: "Planning stage — not started",
+        stack: ["Next.js (planned)", "Tailwind CSS (planned)", "Neon PostgreSQL (planned)", "Cloudinary (planned)"]
+      },
+      writeup: {
+        problem: "Red Bear Shop is planned as an e-commerce shop website to display products with photos, prices, discounts, and customer feedback. The project has not started.",
+        solution: "The planned shop website is intended to include an admin area for managing product photos, prices, and reviews. All features described are planned and not yet implemented.",
+        architecture: "Planned technology stack: Next.js, Tailwind CSS, Neon PostgreSQL, and Cloudinary. Development and Playwright testing are planned; no code, tests, or deployment exist yet."
+      },
+      tags: ["Web"],
+      caseStudy: {
+        role: "Developer & Tester (Playwright — planned)",
+        whatBuilt: "No implementation yet. Planned: a shop website displaying products with photos, prices, discounts, and customer feedback, plus an admin area for managing product photos, prices, and reviews."
+      },
+      specs: [
+        { label: "Project type", value: "Freelance project" },
+        { label: "Team", value: "3 members" },
+        { label: "My role", value: "Developer & Tester (Playwright — planned)" },
+        { label: "Team roles (planned)", value: "One developer and one UI/UX designer" },
+        { label: "Status", value: "Planning stage — not started" }
+      ]
     }
   ],
 
