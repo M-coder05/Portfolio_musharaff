@@ -164,7 +164,7 @@ export default function Contact() {
           </div>
           <div className="chapter-title-row">
             <div className="chapter-title-group">
-              <h2 className="chapter-title" id="contactTitle">Dispatch</h2>
+              <h2 className="chapter-title" id="contactTitle">Contact</h2>
               <p className="chapter-caption">Direct inquiries &amp; professional channels</p>
             </div>
             <span className="chapter-index" aria-hidden="true">08</span>
@@ -271,7 +271,7 @@ export default function Contact() {
         <Reveal y={14}>
           <div className="contact-form-column">
             <div className="contact-form-head">
-              <span className="contact-form-kicker">Form 08 / Direct dispatch</span>
+              <span className="contact-form-kicker">Form 08 / Send a message</span>
               <span className="contact-form-channel">
                 <span className="contact-channel-dot" aria-hidden="true" /> WhatsApp
               </span>
@@ -375,7 +375,7 @@ export default function Contact() {
 
             {submission && (
               <div className="submission-feedback">
-                <p className="submission-kicker" aria-hidden="true">Dispatch ready</p>
+                <p className="submission-kicker" aria-hidden="true">Message ready</p>
                 <p
                   className="form-status"
                   role="status"

@@ -39,7 +39,7 @@ const PORTFOLIO_DATA = {
     avatar: "assets/images/mohammed-musharaff-professional.webp",
     pronouns: "",
     title: "Frontend Developer",
-    focus: "I build responsive websites with HTML, CSS, and JavaScript, and I am currently learning AI/ML and Computer Vision.",
+    focus: "I'm a final-year B.E. CSE student who builds responsive websites, with web, Python and AI automation internships.",
     location: "Tiruchirappalli, Tamil Nadu, India",
     email: "cammm2005@gmail.com",
     whatsapp: "918122681754",
@@ -493,10 +493,10 @@ const PORTFOLIO_DATA = {
 
   shortcuts: [
     { key: "G, then H", destination: "hero", label: "Go to Front Matter" },
-    { key: "G, then A", destination: "about", label: "Go to Imprint" },
-    { key: "G, then P", destination: "proofs", label: "Go to Proofs" },
-    { key: "G, then E", destination: "experience", label: "Go to Trade Record" },
-    { key: "G, then C", destination: "contact", label: "Go to Dispatch" },
+    { key: "G, then A", destination: "about", label: "Go to About" },
+    { key: "G, then P", destination: "proofs", label: "Go to Projects" },
+    { key: "G, then E", destination: "experience", label: "Go to Experience" },
+    { key: "G, then C", destination: "contact", label: "Go to Contact" },
     { key: "?", destination: "help", label: "Show keyboard shortcuts" }
   ],
 

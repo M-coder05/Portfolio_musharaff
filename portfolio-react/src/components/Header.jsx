@@ -3,12 +3,12 @@ import useClock from '../hooks/useClock'
 import portfolioData from '../data/portfolioData'
 
 const navigation = [
-  ['about', '02', 'Imprint'],
+  ['about', '02', 'About'],
   ['toolkit', '03', 'Toolkit'],
-  ['proofs', '04', 'Proofs'],
-  ['experience', '05', 'Trade Record'],
-  ['achievements', '06', 'Honours'],
-  ['contact', '07', 'Dispatch'],
+  ['proofs', '04', 'Projects'],
+  ['experience', '05', 'Experience'],
+  ['achievements', '06', 'Achievements'],
+  ['contact', '07', 'Contact'],
 ]
 
 export default function Header() {

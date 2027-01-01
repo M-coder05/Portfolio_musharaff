@@ -10,7 +10,7 @@ const cgpaValue = portfolioData.personal.education.cgpa.split(' ')[0]
 const metrics = [
   { value: internshipCount, label: 'Internship Records Listed', star: true },
   { value: '01', label: 'Live Commercial Site in Production', star: true },
-  { value: honourCount, label: 'Verified Honours & Credentials', star: true },
+  { value: honourCount, label: 'Verified Achievements & Credentials', star: true },
   { value: cgpaValue, label: 'Anna University Engineering CGPA', star: false },
 ]
 

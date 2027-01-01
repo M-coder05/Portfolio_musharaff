@@ -48,7 +48,7 @@ export default function Experience() {
           </div>
           <div className="chapter-title-row">
             <div className="chapter-title-group">
-              <h2 className="chapter-title" id="experienceTitle">Trade Record</h2>
+              <h2 className="chapter-title" id="experienceTitle">Experience</h2>
               <p className="chapter-caption">Internships &amp; industry appointments</p>
             </div>
             <span className="chapter-index" aria-hidden="true">TR–{recordCount}</span>

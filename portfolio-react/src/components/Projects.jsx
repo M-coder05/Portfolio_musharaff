@@ -289,7 +289,7 @@ export default function Projects() {
           </div>
           <div className="chapter-title-row">
             <div className="chapter-title-group">
-              <h2 className="chapter-title" id="proofsTitle">Proofs</h2>
+              <h2 className="chapter-title" id="proofsTitle">Projects</h2>
               <p className="chapter-caption">Commercial &amp; full-stack apps</p>
             </div>
             <span className="chapter-index" aria-hidden="true">04–07</span>

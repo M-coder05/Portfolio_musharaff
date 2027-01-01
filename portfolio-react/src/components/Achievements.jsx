@@ -73,7 +73,7 @@ export default function Achievements({ onOpenProof }) {
           </div>
           <div className="chapter-title-row">
             <div className="chapter-title-group">
-              <h2 className="chapter-title" id="achievementsTitle">Plates of Honour</h2>
+              <h2 className="chapter-title" id="achievementsTitle">Achievements</h2>
               <p className="chapter-caption">
                 Awards, credentials &amp; symposia ({portfolioData.achievements.length} verified records)
               </p>

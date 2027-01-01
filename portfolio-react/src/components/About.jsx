@@ -15,7 +15,7 @@ export default function About() {
           </div>
           <div className="chapter-title-row">
             <div className="chapter-title-group">
-              <h2 className="chapter-title" id="aboutTitle">Imprint</h2>
+              <h2 className="chapter-title" id="aboutTitle">About</h2>
               <p className="chapter-caption">Background, education &amp; standing</p>
             </div>
             <span className="chapter-index" aria-hidden="true">02</span>
@@ -76,7 +76,7 @@ export default function About() {
 
               <div className="about-fact about-fact-record">
                 <span className="about-fact-index" aria-hidden="true">05</span>
-                <span className="about-fact-key">Verified Honours &amp; Credentials</span>
+                <span className="about-fact-key">Verified Achievements &amp; Credentials</span>
                 <span className="about-fact-value about-fact-record-value">
                   <strong>{achievements.length}</strong>
                   <span>Verified Records on File</span>
