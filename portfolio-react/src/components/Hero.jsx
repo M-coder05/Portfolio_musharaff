@@ -1,6 +1,7 @@
-import { Fragment, useRef } from 'react'
+import { Fragment, useRef, useSyncExternalStore } from 'react'
 import { useGSAP } from '@gsap/react'
 import portfolioData from '../data/portfolioData'
+import SplitFlapText from './reactbits/SplitFlapText'
 import { buildWhatsAppLink } from '../utils/whatsapp'
 import { gsap, refreshAfterImages, ScrollTrigger } from '../utils/gsap'
 
@@ -12,6 +13,50 @@ const featuredProjectLinks = [
   { title: 'My Portfolio', url: personal.portfolio },
 ]
 const nameWords = personal.name.split(' ')
+const { heroRoles } = portfolioData
+const restingRole = heroRoles[0]
+// One pass through every role, ending back on the first.
+const flapWords = [...heroRoles, restingRole].map((role) => role.toUpperCase())
+const flapMedia = '(min-width: 768px) and (prefers-reduced-motion: no-preference)'
+
+function subscribeToFlapMedia(onChange) {
+  const query = window.matchMedia(flapMedia)
+  query.addEventListener('change', onChange)
+  return () => query.removeEventListener('change', onChange)
+}
+
+const canFlap = () => window.matchMedia(flapMedia).matches
+
+function HeroRole({ introFinished }) {
+  const flapAllowed = useSyncExternalStore(subscribeToFlapMedia, canFlap)
+
+  return (
+    <div className="hero-role-slot">
+      <p className="sr-only">{heroRoles.join(', ')}</p>
+      <div aria-hidden="true">
+        {flapAllowed ? (
+          introFinished && (
+            <SplitFlapText
+              words={flapWords}
+              loop={false}
+              padTo={0}
+              flipsPerChar={6}
+              stagger={0.05}
+              cycleDelay={3000}
+              fontSize="clamp(16px, 1.7vw, 24px)"
+              gap={3}
+              tileRadius={2}
+              tileColor="#1A1A1A"
+              textColor="#C6FF3D"
+            />
+          )
+        ) : (
+          <span className="hero-role">{restingRole}</span>
+        )}
+      </div>
+    </div>
+  )
+}
 
 export default function Hero({ introFinished }) {
   const scopeRef = useRef(null)
@@ -33,17 +78,16 @@ export default function Hero({ introFinished }) {
         },
       })
 
+      // Words that wrap onto the same visual line rise together.
+      const lineTops = [...new Set(words.map((word) => word.parentElement.offsetTop))]
+
       timeline
         .fromTo(words, {
-          autoAlpha: 0,
-          yPercent: 60,
-          rotate: 2,
+          yPercent: 115,
         }, {
-          autoAlpha: 1,
           yPercent: 0,
-          rotate: 0,
           duration: 0.74,
-          stagger: 0.08,
+          stagger: (index) => lineTops.indexOf(words[index].parentElement.offsetTop) * 0.14,
         })
         .fromTo(items, {
           autoAlpha: 0,
@@ -88,12 +132,13 @@ export default function Hero({ introFinished }) {
           <h1 className="hero-headline" id="heroName" aria-label={personal.name}>
             {nameWords.map((word, index) => (
               <Fragment key={`${word}-${index}`}>
-                <span
-                  className={`hero-word ${index === nameWords.length - 1 ? 'hero-word-accent' : ''}`}
-                  data-hero-word
-                  aria-hidden="true"
-                >
-                  {word}
+                <span className="hero-word-mask" aria-hidden="true">
+                  <span
+                    className={`hero-word ${index === nameWords.length - 1 ? 'hero-word-accent' : ''}`}
+                    data-hero-word
+                  >
+                    {word}
+                  </span>
                 </span>
                 {index < nameWords.length - 1 ? ' ' : null}
               </Fragment>
@@ -101,7 +146,7 @@ export default function Hero({ introFinished }) {
           </h1>
 
           <div className="hero-role-row" data-hero-entrance>
-            <p className="hero-role">{personal.title}</p>
+            <HeroRole introFinished={introFinished} />
             <p className="hero-location">{personal.location}</p>
           </div>
 

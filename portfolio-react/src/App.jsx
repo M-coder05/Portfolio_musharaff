@@ -7,6 +7,7 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import KeyboardShortcuts from './components/KeyboardShortcuts'
 import LoadingIntro from './components/LoadingIntro'
+import SkillsTicker from './components/SkillsTicker'
 import StatsStrip from './components/StatsStrip'
 import portfolioData from './data/portfolioData'
 
@@ -41,6 +42,7 @@ function App() {
         <Header />
         <main id="mainContent">
           <Hero introFinished={introFinished} />
+          <SkillsTicker />
           <StatsStrip />
           <Currently />
           <About />

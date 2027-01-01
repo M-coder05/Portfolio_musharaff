@@ -72,6 +72,17 @@ const PORTFOLIO_DATA = {
 
   featuredCredentials,
 
+  // Hero role flipper. The first role is also the resting and static line.
+  heroRoles: ["Web Developer", "Python Developer", "AI & Automation"],
+
+  // Scrolling band under the hero. Items must match names in `skills` below.
+  ticker: {
+    label: "Toolkit highlights",
+    pauseLabel: "Pause skills ticker",
+    items: ["HTML5", "CSS3", "JavaScript", "React.js", "Python", "Java", "C", "PostgreSQL (Basic)", "Git & GitHub", "n8n", "Make.com"],
+    closing: "Open for internships"
+  },
+
   skills: [
     {
       category: "Frontend Development",

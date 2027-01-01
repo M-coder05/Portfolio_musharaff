@@ -8590,3 +8590,213 @@ body,
   }
 }
 
+/* ==========================================================================
+   MOTION LAYER: headline mask, role flipper, skills ticker, hover accents
+   ========================================================================== */
+
+/* Padding gives the glyphs room inside the mask; margins cancel the shift. */
+.hero-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  margin: -0.08em -0.08em -0.08em 0;
+  padding: 0.08em 0.08em 0.08em 0;
+  vertical-align: top;
+}
+
+/* Reserves the tile height so the flipper does not shift the layout. */
+.hero-role-slot {
+  min-width: 0;
+  min-height: clamp(18px, 1.85vw, 26px);
+}
+
+.hero-role-slot .split-flap-text {
+  font-family: var(--font-mono);
+}
+
+.skills-ticker {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  background-color: var(--acid-lime);
+  color: var(--ink-black);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ticker-toggle {
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-right: 2px solid var(--ink-black);
+  background: transparent;
+  color: var(--ink-black);
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.ticker-toggle:focus-visible {
+  outline: 3px solid var(--ink-black);
+  outline-offset: -6px;
+}
+
+.ticker-viewport {
+  container-type: inline-size;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: skills-ticker 32s linear infinite;
+}
+
+.ticker-list {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: space-around;
+  min-width: 100cqw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ticker-list li {
+  padding-inline: 1rem;
+  white-space: nowrap;
+}
+
+.ticker-list li::after {
+  content: "/";
+  margin-left: 2rem;
+}
+
+.ticker-list li[data-item="n8n"] {
+  text-transform: none;
+}
+
+.skills-ticker:hover .ticker-track,
+.skills-ticker.is-paused .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes skills-ticker {
+  to { transform: translateX(-50%); }
+}
+
+/* Static band: nothing moves, so there is nothing to pause. */
+@media (max-width: 767.98px), (prefers-reduced-motion: reduce) {
+  .ticker-toggle,
+  .ticker-list[aria-hidden] {
+    display: none;
+  }
+
+  .ticker-track {
+    width: 100%;
+    animation: none;
+  }
+
+  .ticker-list {
+    flex-wrap: wrap;
+    justify-content: center;
+    min-width: 0;
+    width: 100%;
+    padding-block: 0.6rem;
+    row-gap: 0.4rem;
+  }
+
+  .ticker-list li {
+    padding-inline: 0.5rem;
+  }
+
+  .ticker-list li::after {
+    content: none;
+  }
+}
+
+.projects-chapter .project-proof-plate {
+  transition:
+    border-color var(--transition-medium),
+    box-shadow var(--transition-medium),
+    transform var(--transition-medium);
+}
+
+.projects-chapter .project-link-actions .press-btn,
+.contact-chapter .press-btn {
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .projects-chapter .project-proof-plate:hover {
+    box-shadow: 8px 8px 0 var(--acid-lime);
+    transform: translateY(-4px);
+  }
+
+  .hero-btn:hover,
+  .projects-chapter .project-link-actions .press-btn:hover,
+  .contact-chapter .press-btn:hover {
+    box-shadow: 5px 5px 0 var(--signal-red);
+    transform: translate(-3px, -3px);
+  }
+
+  .hero-btn:active,
+  .projects-chapter .project-link-actions .press-btn:active,
+  .contact-chapter .press-btn:active {
+    box-shadow: none;
+    transform: translate(0, 0);
+  }
+}
+
+@media (min-width: 1100px) {
+  .site-nav-link {
+    position: relative;
+  }
+
+  .site-nav-link::after {
+    position: absolute;
+    right: 0.4rem;
+    bottom: 2px;
+    left: 0.4rem;
+    height: 2px;
+    content: "";
+    background-color: var(--acid-lime);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 240ms var(--ease-out);
+  }
+
+  .site-nav-link:not(.is-active):hover::after,
+  .site-nav-link:not(.is-active):focus-visible::after {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav-link::after,
+  .hero-btn,
+  .projects-chapter .project-proof-plate,
+  .projects-chapter .project-link-actions .press-btn,
+  .contact-chapter .press-btn {
+    transition: none;
+  }
+
+  .projects-chapter .project-proof-plate:hover,
+  .hero-btn:hover,
+  .projects-chapter .project-link-actions .press-btn:hover,
+  .contact-chapter .press-btn:hover {
+    transform: none;
+  }
+}
+
