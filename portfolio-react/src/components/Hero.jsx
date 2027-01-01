@@ -74,7 +74,7 @@ export default function Hero({ introFinished }) {
           gsap.set([...words, ...items], {
             clearProps: 'opacity,visibility,transform,will-change',
           })
-          ScrollTrigger.refresh()
+          ScrollTrigger.refresh(true)
         },
       })
 

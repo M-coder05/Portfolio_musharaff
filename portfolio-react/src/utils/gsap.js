@@ -60,7 +60,7 @@ export function scheduleScrollRefresh() {
         refreshInnerFrame = 0
         if (!refreshTokens.size) return
         refreshTokens.clear()
-        ScrollTrigger.refresh()
+        ScrollTrigger.refresh(true)
       })
     })
   }
